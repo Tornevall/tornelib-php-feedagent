@@ -37,5 +37,7 @@ jobs:
         run: composer install
       - name: Install phpunit
         run: composer require phpunit/phpunit:^9
+      - name: Prepare synthetic storage configuration
+        run: printf '%s\n' '{"storage":"test-storage"}' > config.json
       - name: vendor/bin/phpunit
         run: vendor/bin/phpunit
